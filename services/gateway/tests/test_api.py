@@ -40,7 +40,7 @@ async def client_with_fakeredis() -> (
     background sweep loop. The handlers only read ``app.state.*``, so
     pre-populating the state attributes is sufficient.
     """
-    server = fakeredis.aioredis.FakeServer()
+    server = fakeredis.FakeServer()
     fake = fakeredis.aioredis.FakeRedis(server=server, decode_responses=False)
     settings = Settings(_env_file=None)
     sm = SessionManager(fake)
@@ -201,7 +201,7 @@ async def test_webrtc_offer_oversized_sdp_returns_422(client_with_fakeredis) -> 
 @pytest.mark.asyncio
 async def test_sweep_idle_sessions_tears_down_idle() -> None:
     """A session whose metadata key is gone is reported and removed."""
-    server = fakeredis.aioredis.FakeServer()
+    server = fakeredis.FakeServer()
     fake = fakeredis.aioredis.FakeRedis(server=server, decode_responses=False)
     settings = Settings(_env_file=None)
     sm = SessionManager(fake)
@@ -227,7 +227,7 @@ async def test_sweep_idle_sessions_tears_down_idle() -> None:
 @pytest.mark.asyncio
 async def test_sweep_idle_sessions_skips_fresh() -> None:
     """A session that was just created is NOT swept (well under the timeout)."""
-    server = fakeredis.aioredis.FakeServer()
+    server = fakeredis.FakeServer()
     fake = fakeredis.aioredis.FakeRedis(server=server, decode_responses=False)
     settings = Settings(_env_file=None)
     sm = SessionManager(fake)
