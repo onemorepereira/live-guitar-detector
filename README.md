@@ -12,11 +12,14 @@ cluster.
   Gibson Les Paul · SG · Explorer · Flying V · Fender Stratocaster · Telecaster.
 - Three swappable classifier backends; production uses a linear probe
   on SigLIP-2 image embeddings (see [docs/CLASSIFIER.md](docs/CLASSIFIER.md)).
-- Tracks each guitar across frames; the HUD overlay shows a brand-colored
+- Tracks each guitar across frames; the HUD overlay shows a colored
   bbox with `Brand Model · confidence%`.
 - Browser-based; no install on the viewing device beyond a one-time CA trust.
 
-_(screenshot pending — manual gate)_
+![Guitar Detect showing a camera view of a guitar beside an amp, with a box around the guitar labeled Fender Telecaster, 100%](docs/images/telecaster.jpg)
+
+_The app naming a Telecaster. A still photo stands in for the live camera here:
+[photo by B137](https://commons.wikimedia.org/wiki/File:Vox_Valvetronix_AD100VT_half_stack_amp_and_Fender_Telecaster_guitar_01.jpg), CC0._
 
 ## Architecture (one paragraph)
 
